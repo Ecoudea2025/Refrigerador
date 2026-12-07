@@ -1,0 +1,6 @@
+{
+  "name": "TermoFrío 3D — Simulador Térmico de Refrigeración",
+  "description": "Aplicación web educativa 3D interactiva para diseñar y simular equipos de refrigeración mediante volúmenes finitos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
