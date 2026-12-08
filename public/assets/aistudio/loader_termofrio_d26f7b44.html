@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Contenedor de vista previa */
+    .preview-stage {
+      background: radial-gradient(circle at 50% 35%, #132032 0%, #090d14 70%);
+      color: #f8fafc;
+      font-family: "Space Grotesk", "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    /* Tipografía más viva para la marca */
+    .brand-title {
+      font-family: "Outfit", "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 15%, #bae6fd 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      box-shadow: 0 0 20px rgb(56 189 248 / 0.45);
+    }
+
+    .status-text {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Animaciones en compositor (transform / opacity) respetando prefers-reduced-motion */
+    @media (prefers-reduced-motion: no-preference) {
+      .fridge-float {
+        animation: fridgeFloat 3.6s ease-in-out infinite;
+      }
+      .cold-glow {
+        animation: coldPulse 2.4s ease-in-out infinite;
+      }
+      .frost-particle-1 {
+        animation: frostRise 2.8s ease-out infinite;
+      }
+      .frost-particle-2 {
+        animation: frostRise 3.2s ease-out 0.9s infinite;
+      }
+      .frost-particle-3 {
+        animation: frostRise 2.5s ease-out 1.6s infinite;
+      }
+      .fridge-door-upper {
+        transform-origin: 132px 62px;
+        animation: doorPeek 3.6s ease-in-out infinite;
+      }
+    }
+
+    @keyframes fridgeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes coldPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 0.9; transform: scale(1.04); }
+    }
+
+    @keyframes frostRise {
+      0% { opacity: 0; transform: translate(0, 6px) scale(0.6); }
+      30% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(10px, -18px) scale(1.1); }
+    }
+
+    @keyframes doorPeek {
+      0%, 100% { transform: scaleX(1); }
+      45%, 60% { transform: scaleX(0.92); }
+    }
+
+    /* Barra de progreso nativa <progress> con estilos custom (reglas separadas por navegador) */
+    progress.termo-progress {
+      appearance: none;
+      border: 0 solid;
+      overflow: clip;
+      container-type: inline-size;
+      --progress-bar-radius: 9999px;
+      --progress-bar-indeterminate-size: 32%;
+      --progress-bar-indeterminate-animation-duration: 1.4s;
+      border-radius: var(--progress-bar-radius);
+      background: rgb(30 41 59 / 0.85);
+      box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+      height: 8px;
+      width: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      progress.termo-progress {
+        --progress-bar-indeterminate-animation-duration: 10s;
+      }
+    }
+
+    progress.termo-progress::-webkit-progress-bar {
+      background: transparent;
+    }
+
+    progress.termo-progress::-webkit-progress-value {
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #7dd3fc);
+      border-radius: var(--progress-bar-radius);
+      transition: inline-size 0.3s ease-out;
+      animation: var(--progress-bar-animation, revert-rule);
+    }
+
+    progress.termo-progress::-moz-progress-bar {
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #7dd3fc);
+      border-radius: var(--progress-bar-radius);
+      transition: inline-size 0.3s ease-out;
+      animation: var(--progress-bar-animation, revert-rule);
+    }
+
+    progress.termo-progress:indeterminate {
+      --progress-bar-animation: progress-bar-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear;
+    }
+
+    @keyframes progress-bar-indeterminate {
+      from, to {
+        inline-size: var(--progress-bar-indeterminate-size);
+        margin-right: auto;
+      }
+      from { translate: -100%; }
+      to { translate: 100cqi; }
+    }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="space-y-3 min-w-0">
+    <!-- Controles interactivos para probar el loader -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-3 min-w-0">
+        <label class="text-[var(--muted-foreground)] flex items-center gap-2">
+          Progreso
+          <input id="pct-slider" type="range" min="0" max="100" value="65" class="accent-[var(--primary)] w-28" />
+        </label>
+        <span id="pct-label" class="font-mono tabular-nums">65%</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-indeterminate" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:opacity-85 transition">
+          Modo indeterminado
+        </button>
+        <button id="btn-replay" type="button" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition">
+          Simular carga
+        </button>
+      </div>
+    </div>
+
+    <!-- Pantalla de carga TermoFrío 3D -->
+    <div class="preview-stage rounded-xl border border-slate-800/80 px-6 py-10 flex flex-col items-center justify-center min-h-[340px] relative overflow-hidden">
+      <!-- Resplandor frío ambiental -->
+      <div class="cold-glow pointer-events-none absolute w-56 h-56 rounded-full bg-sky-400/15 blur-3xl"></div>
+
+      <!-- Nevera blanca ilustrada en SVG -->
+      <div class="fridge-float relative mb-5">
+        <svg width="150" height="165" viewBox="0 0 160 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Sombra suave en el suelo -->
+          <ellipse cx="80" cy="166" rx="44" ry="6" fill="#020617" fill-opacity="0.65" />
+
+          <!-- Resplandor interior celeste al entreabrir -->
+          <rect x="40" y="24" width="84" height="132" rx="12" fill="#38bdf8" fill-opacity="0.22" />
+
+          <!-- Cuerpo principal blanco de la nevera -->
+          <rect x="34" y="16" width="92" height="142" rx="14" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2" />
+          <!-- Bisel lateral 3D sutil -->
+          <path d="M34 30C34 22.268 40.268 16 48 16H52V158H48C40.268 158 34 151.732 34 144V30Z" fill="#E2E8F0" />
+
+          <!-- Interior frío visible en el borde derecho al entreabrir -->
+          <rect x="116" y="26" width="8" height="42" rx="2" fill="#38BDF8" fill-opacity="0.75" />
+
+          <!-- Puerta superior (Congelador) -->
+          <g class="fridge-door-upper">
+            <rect x="38" y="20" width="86" height="50" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+            <!-- Display digital de temperatura -->
+            <rect x="54" y="34" width="38" height="18" rx="4" fill="#0F172A" />
+            <text id="fridge-temp" x="73" y="47" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">-4°C</text>
+            <!-- Manija superior -->
+            <rect x="112" y="32" width="4" height="24" rx="2" fill="#94A3B8" />
+          </g>
+
+          <!-- Línea divisoria -->
+          <line x1="38" y1="74" x2="122" y2="74" stroke="#CBD5E1" stroke-width="2" />
+
+          <!-- Puerta inferior (Refrigerador) -->
+          <rect x="38" y="78" width="86" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+          <!-- Brillo vertical sutil en puerta -->
+          <rect x="46" y="84" width="8" height="64" rx="4" fill="#F8FAFC" />
+          <!-- Manija inferior -->
+          <rect x="112" y="88" width="4" height="36" rx="2" fill="#94A3B8" />
+
+          <!-- Patas -->
+          <rect x="44" y="158" width="10" height="5" rx="2" fill="#64748B" />
+          <rect x="106" y="158" width="10" height="5" rx="2" fill="#64748B" />
+
+          <!-- Partículas de escarcha / aire frío -->
+          <circle class="frost-particle-1" cx="128" cy="48" r="2.6" fill="#7DD3FC" />
+          <circle class="frost-particle-2" cx="134" cy="38" r="2" fill="#BAE6FD" />
+          <circle class="frost-particle-3" cx="125" cy="30" r="2.2" fill="#38BDF8" />
+        </svg>
+      </div>
+
+      <!-- Marca con tipografía viva -->
+      <div class="flex items-center gap-2.5 mb-4">
+        <h1 class="brand-title text-2xl sm:text-3xl leading-none">TermoFrío</h1>
+        <span class="brand-badge text-slate-950 font-extrabold text-sm px-2 py-0.5 rounded-md tracking-tight">3D</span>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div class="w-full max-w-xs space-y-2.5">
+        <progress id="loader-progress" class="termo-progress" max="100" value="65" aria-labelledby="loader-status"></progress>
+        <p id="loader-status" role="status" aria-live="polite" class="status-text text-xs text-slate-300 text-center">
+          Construyendo geometría y malla térmica 3D...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const progressEl = document.getElementById('loader-progress');
+    const slider = document.getElementById('pct-slider');
+    const pctLabel = document.getElementById('pct-label');
+    const statusEl = document.getElementById('loader-status');
+    const tempEl = document.getElementById('fridge-temp');
+    const btnIndet = document.getElementById('btn-indeterminate');
+    const btnReplay = document.getElementById('btn-replay');
+
+    const stages = [
+      { max: 25, text: 'Inicializando cámara frigorífica...', temp: '18°C' },
+      { max: 60, text: 'Cargando compresor y evaporador 3D...', temp: '6°C' },
+      { max: 90, text: 'Construyendo geometría y malla térmica 3D...', temp: '-4°C' },
+      { max: 100, text: 'Listo para simular · 100%', temp: '-18°C' }
+    ];
+
+    let simTimer = null;
+
+    function updateProgress(val) {
+      progressEl.max = 100;
+      progressEl.value = val;
+      slider.value = val;
+      pctLabel.textContent = val + '%';
+      const stage = stages.find(s => val <= s.max) || stages[stages.length - 1];
+      statusEl.textContent = stage.text;
+      tempEl.textContent = stage.temp;
+    }
+
+    slider.addEventListener('input', (e) => {
+      clearInterval(simTimer);
+      updateProgress(Number(e.target.value));
+    });
+
+    btnIndet.addEventListener('click', () => {
+      clearInterval(simTimer);
+      progressEl.removeAttribute('value');
+      pctLabel.textContent = '...';
+      statusEl.textContent = 'Preparando escena térmica 3D...';
+      tempEl.textContent = '--°C';
+    });
+
+    btnReplay.addEventListener('click', () => {
+      clearInterval(simTimer);
+      let v = 0;
+      updateProgress(0);
+      simTimer = setInterval(() => {
+        v += 2;
+        if (v >= 100) {
+          v = 100;
+          clearInterval(simTimer);
+        }
+        updateProgress(v);
+      }, 45);
+    });
+  </script>
+</body>
+</html>
