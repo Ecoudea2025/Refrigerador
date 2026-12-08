@@ -844,12 +844,232 @@
       background: var(--bg-hud);
       border: 1px solid var(--accent);
       border-radius: var(--radius-sm);
-      padding: 5px 8px;
+      padding: 6px 10px;
       box-shadow: var(--shadow-md);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
+      line-height: 1.35;
       display: none;
       white-space: nowrap;
+      color: var(--text-primary);
+    }
+
+    /* Etiquetas 3D proyectadas (sensores térmicos y cota de medición) */
+    .viewport-tags-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 16;
+    }
+    .sensor-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px 3px 7px;
+      background: var(--bg-hud);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      pointer-events: auto;
+      will-change: transform;
+      user-select: none;
+    }
+    .sensor-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .sensor-tag-name {
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .sensor-tag-val {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .sensor-tag-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      margin-left: 2px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+    }
+    .sensor-tag-del:hover {
+      background: rgba(239, 68, 68, 0.22);
+      color: var(--danger);
+    }
+    .measure-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      padding: 4px 9px;
+      background: var(--bg-hud);
+      border: 1px solid #facc15;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .measure-tag strong {
+      color: #facc15;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-theme="light"] .measure-tag strong { color: #b45309; }
+    [data-theme="light"] .measure-tag { border-color: #d97706; }
+    .measure-tag span {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Barra flotante contextual de la herramienta activa (Medir, Sonda, Corte, Transformar) */
+    .tool-hud-bar {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      left: 226px;
+      max-width: 640px;
+      margin-left: auto;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--bg-hud);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      z-index: 19;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+    .tool-hud-bar.open { display: flex; }
+    .tool-hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tool-hud-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-hud-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tool-hud-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+    .tool-hud-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tool-hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: var(--bg-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .tool-hud-slice-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tool-hud-slice-row {
+      display: grid;
+      grid-template-columns: 98px 1fr 58px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .slice-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-2);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slice-pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .chart-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+    }
+    .chart-legend-swatch {
+      width: 10px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    @media (max-width: 920px) {
+      .tool-hud-bar { left: 10px; right: 10px; bottom: 72px; }
     }
 
     /* =========================================================================
@@ -2415,6 +2635,12 @@
             </div>
           </div>
 
+          <!-- Etiquetas 3D proyectadas (sensores y medición) -->
+          <div id="viewportTagsLayer" class="viewport-tags-layer"></div>
+
+          <!-- Barra contextual de la herramienta activa -->
+          <div id="toolHudBar" class="tool-hud-bar" role="region" aria-label="Controles de herramienta activa"></div>
+
           <!-- Tooltip de sonda flotante -->
           <div id="probeFloat" class="probe-float"></div>
 
@@ -2853,6 +3079,7 @@
               <button id="btnExportCsv" class="btn sm secondary">CSV</button>
             </div>
             <canvas id="tempChart" class="chart-canvas"></canvas>
+            <div id="tempChartLegend" class="chart-legend"></div>
             <div id="tempChartEmpty" class="chart-empty-overlay">
               <strong>Pulsa Simular para ver datos</strong>
               <span class="unit">Las curvas de T media, mín, máx y sensores aparecerán en vivo.</span>
@@ -4464,7 +4691,8 @@ window.iniciarApp = function () {
     }
 
     dom.addEventListener('pointerdown', (e) => {
-      if (InteractionModule.isBusy()) return;
+      if (typeof InteractionModule !== 'undefined' && InteractionModule.tryStartDrag(e)) return;
+      if (typeof InteractionModule !== 'undefined' && InteractionModule.isBusy()) return;
       if (e.pointerType === 'touch') {
         camState.touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (camState.touches.size === 2) {
@@ -5867,59 +6095,275 @@ window.iniciarApp = function () {
     const measureGroup = new THREE.Group();
     SceneModule.scene.add(measureGroup);
     let measurePts = [];
+    let measurePreviewPt = null;
+    let previewDot = null;
+    let previewLine = null;
+
+    const tagsLayer = document.getElementById('viewportTagsLayer');
+    const measureTagEl = document.createElement('div');
+    measureTagEl.className = 'measure-tag';
+    if (tagsLayer) tagsLayer.appendChild(measureTagEl);
+    const sensorTagEls = new Map();
+    const _projVec = new THREE.Vector3();
+    const _midVec = new THREE.Vector3();
+
+    function disposeMeshNode(node) {
+      if (!node) return;
+      if (node.geometry) node.geometry.dispose();
+      if (node.material) {
+        if (Array.isArray(node.material)) node.material.forEach((m) => m.dispose());
+        else node.material.dispose();
+      }
+    }
+
+    function clearMeasurePreview() {
+      measurePreviewPt = null;
+      if (previewDot) {
+        measureGroup.remove(previewDot);
+        disposeMeshNode(previewDot);
+        previewDot = null;
+      }
+      if (previewLine) {
+        measureGroup.remove(previewLine);
+        disposeMeshNode(previewLine);
+        previewLine = null;
+      }
+    }
 
     function clearMeasure() {
       measurePts = [];
+      clearMeasurePreview();
       while (measureGroup.children.length > 0) {
         const ch = measureGroup.children[0];
         measureGroup.remove(ch);
-        if (ch.geometry) ch.geometry.dispose();
-        if (ch.material) ch.material.dispose();
+        disposeMeshNode(ch);
       }
+      measureTagEl.style.display = 'none';
+    }
+
+    function setMeasurePreview(pt) {
+      if (measurePts.length !== 1 || !pt) {
+        clearMeasurePreview();
+        return;
+      }
+      measurePreviewPt = pt.clone();
+      if (!previewDot) {
+        previewDot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.013, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.9, depthTest: false })
+        );
+        previewDot.renderOrder = 998;
+        measureGroup.add(previewDot);
+      }
+      previewDot.position.copy(measurePreviewPt);
+
+      if (!previewLine) {
+        const g = new THREE.BufferGeometry().setFromPoints([measurePts[0], measurePreviewPt]);
+        const m = new THREE.LineBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.85, depthTest: false });
+        previewLine = new THREE.Line(g, m);
+        previewLine.renderOrder = 998;
+        measureGroup.add(previewLine);
+      } else {
+        const posAttr = previewLine.geometry.attributes.position;
+        posAttr.setXYZ(0, measurePts[0].x, measurePts[0].y, measurePts[0].z);
+        posAttr.setXYZ(1, measurePreviewPt.x, measurePreviewPt.y, measurePreviewPt.z);
+        posAttr.needsUpdate = true;
+      }
+    }
+
+    function formatDistCm(cm) {
+      if (cm >= 100) return fmtNum(cm / 100, 2) + ' m (' + fmtNum(cm, 1) + ' cm)';
+      return fmtNum(cm, 1) + ' cm';
     }
 
     function addMeasurePoint(pt) {
       if (measurePts.length >= 2) clearMeasure();
       measurePts.push(pt.clone());
+      const isSecond = measurePts.length === 2;
       const dot = new THREE.Mesh(
-        new THREE.SphereGeometry(0.015, 10, 10),
-        new THREE.MeshBasicMaterial({ color: 0xfacc15, depthTest: false })
+        new THREE.SphereGeometry(0.017, 12, 12),
+        new THREE.MeshBasicMaterial({ color: isSecond ? 0xf59e0b : 0xfacc15, depthTest: false })
       );
       dot.position.copy(pt);
-      dot.renderOrder = 998;
+      dot.renderOrder = 999;
       measureGroup.add(dot);
-      if (measurePts.length === 2) {
+
+      if (isSecond) {
+        clearMeasurePreview();
         const geom = new THREE.BufferGeometry().setFromPoints(measurePts);
         const line = new THREE.Line(geom, new THREE.LineBasicMaterial({ color: 0xfacc15, depthTest: false }));
         line.renderOrder = 998;
         measureGroup.add(line);
         const distCm = measurePts[0].distanceTo(measurePts[1]) * 100;
-        showToast('Distancia medida: ' + fmtNum(distCm, 1) + ' cm');
+        showToast('Distancia medida: ' + formatDistCm(distCm), 'ok');
       }
     }
 
-    // Pines de sensores virtuales 3D
+    function getMeasureState() {
+      const a = measurePts[0] || null;
+      const b = measurePts[1] || measurePreviewPt || null;
+      if (!a) return { count: 0, locked: false, distCm: 0, dx: 0, dy: 0, dz: 0 };
+      if (!b) return { count: 1, locked: false, distCm: 0, dx: 0, dy: 0, dz: 0 };
+      return {
+        count: measurePts.length,
+        locked: measurePts.length === 2,
+        distCm: a.distanceTo(b) * 100,
+        dx: Math.abs(b.x - a.x) * 100,
+        dy: Math.abs(b.y - a.y) * 100,
+        dz: Math.abs(b.z - a.z) * 100
+      };
+    }
+
+    // Pines de sensores virtuales 3D + etiquetas vivas proyectadas en pantalla
     const sensorGroup = new THREE.Group();
     SceneModule.scene.add(sensorGroup);
     const sensorColors = [0x38bdf8, 0xf59e0b, 0x10b981, 0xf43f5e, 0xa855f7, 0x22d3ee];
+
+    function removeSensorByIndex(idx) {
+      if (idx < 0 || idx >= AppState.sensors.length) return;
+      const rem = AppState.sensors.splice(idx, 1)[0];
+      rebuildSensors();
+      if (typeof SceneTreeModule !== 'undefined') SceneTreeModule.render();
+      if (typeof AnalyticsModule !== 'undefined') AnalyticsModule.renderCharts();
+      if (typeof UIController !== 'undefined' && UIController.updateToolHud) UIController.updateToolHud();
+      HistoryStack.push('Eliminar sensor ' + (rem ? rem.name : ''));
+      showToast('Sensor ' + (rem ? rem.name : '') + ' eliminado.');
+    }
+
+    function syncSensorTagDom() {
+      if (!tagsLayer) return;
+      const activeIds = new Set();
+      AppState.sensors.forEach((s, idx) => {
+        if (s.visible === false) return;
+        activeIds.add(s.id);
+        const hex = '#' + sensorColors[idx % sensorColors.length].toString(16).padStart(6, '0');
+        let el = sensorTagEls.get(s.id);
+        if (!el) {
+          el = document.createElement('div');
+          el.className = 'sensor-tag';
+          el.innerHTML =
+            '<span class="sensor-tag-dot"></span>' +
+            '<span class="sensor-tag-name"></span>' +
+            '<span class="sensor-tag-val"></span>' +
+            '<button type="button" class="sensor-tag-del" title="Quitar sensor">&times;</button>';
+          el.querySelector('.sensor-tag-del').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const curIdx = AppState.sensors.findIndex((item) => item.id === s.id);
+            if (curIdx >= 0) removeSensorByIndex(curIdx);
+          });
+          tagsLayer.appendChild(el);
+          sensorTagEls.set(s.id, el);
+        }
+        el.style.borderColor = hex;
+        el.querySelector('.sensor-tag-dot').style.background = hex;
+        el.querySelector('.sensor-tag-name').textContent = s.name;
+      });
+      sensorTagEls.forEach((el, id) => {
+        if (!activeIds.has(id)) {
+          el.remove();
+          sensorTagEls.delete(id);
+        }
+      });
+    }
 
     function rebuildSensors() {
       while (sensorGroup.children.length > 0) {
         const ch = sensorGroup.children[0];
         sensorGroup.remove(ch);
-        if (ch.geometry) ch.geometry.dispose();
-        if (ch.material) ch.material.dispose();
+        ch.traverse((o) => { if (o.isMesh) disposeMeshNode(o); });
       }
       AppState.sensors.forEach((s, idx) => {
         if (s.visible === false) return;
         const col = sensorColors[idx % sensorColors.length];
+        const holder = new THREE.Group();
+        holder.position.set(s.pos[0], s.pos[1], s.pos[2]);
+
         const pin = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.022, 0),
-          new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.45, roughness: 0.25 })
+          new THREE.OctahedronGeometry(0.026, 0),
+          new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.5, roughness: 0.2 })
         );
-        pin.position.set(s.pos[0], s.pos[1], s.pos[2]);
-        sensorGroup.add(pin);
+        pin.userData.sensorId = s.id;
+        pin.userData.sensorIdx = idx;
+        holder.add(pin);
+
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.032, 0.040, 20),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.72, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = Math.PI / 2;
+        holder.add(ring);
+
+        sensorGroup.add(holder);
       });
+      syncSensorTagDom();
+    }
+
+    let lastOverlayW = 0, lastOverlayH = 0;
+    function updateProjectedOverlays() {
+      if (!tagsLayer) return;
+      const w = SceneModule.dom.clientWidth;
+      const h = SceneModule.dom.clientHeight;
+      if (w < 10 || h < 10) return;
+      lastOverlayW = w;
+      lastOverlayH = h;
+      const cam = SceneModule.camera;
+
+      // 1. Etiquetas vivas de sensores térmicos (diamantes)
+      AppState.sensors.forEach((s) => {
+        const el = sensorTagEls.get(s.id);
+        if (!el) return;
+        if (s.visible === false) {
+          el.style.display = 'none';
+          return;
+        }
+        _projVec.set(s.pos[0], s.pos[1] + 0.048, s.pos[2]).project(cam);
+        if (_projVec.z > 1 || _projVec.z < -1) {
+          el.style.display = 'none';
+          return;
+        }
+        const sx = (_projVec.x * 0.5 + 0.5) * w;
+        const sy = (-_projVec.y * 0.5 + 0.5) * h;
+        if (sx < -60 || sx > w + 60 || sy < -30 || sy > h + 30) {
+          el.style.display = 'none';
+          return;
+        }
+        const T = ThermalEngineModule.sampleTempAtWorld(s.pos[0], s.pos[1], s.pos[2]);
+        const valEl = el.querySelector('.sensor-tag-val');
+        const txt = fmtNum(T, 1) + ' °C';
+        if (valEl.textContent !== txt) valEl.textContent = txt;
+        el.style.display = 'inline-flex';
+        el.style.transform = 'translate3d(' + (sx + 10).toFixed(1) + 'px,' + (sy - 14).toFixed(1) + 'px,0)';
+      });
+
+      // 2. Etiqueta persistente de medición (en vivo o bloqueada A→B)
+      const ptA = measurePts[0];
+      const ptB = measurePts[1] || measurePreviewPt;
+      if (ptA && ptB) {
+        _midVec.addVectors(ptA, ptB).multiplyScalar(0.5).project(cam);
+        if (_midVec.z <= 1 && _midVec.z >= -1) {
+          const sx = (_midVec.x * 0.5 + 0.5) * w;
+          const sy = (-_midVec.y * 0.5 + 0.5) * h;
+          const distCm = ptA.distanceTo(ptB) * 100;
+          const dx = Math.abs(ptB.x - ptA.x) * 100;
+          const dy = Math.abs(ptB.y - ptA.y) * 100;
+          const dz = Math.abs(ptB.z - ptA.z) * 100;
+          const html = '<strong>' + formatDistCm(distCm) + '</strong><span>ΔX ' + fmtNum(dx, 1) + ' · ΔY ' + fmtNum(dy, 1) + ' · ΔZ ' + fmtNum(dz, 1) + ' cm</span>';
+          if (measureTagEl.dataset.lastHtml !== html) {
+            measureTagEl.dataset.lastHtml = html;
+            measureTagEl.innerHTML = html;
+          }
+          measureTagEl.style.display = 'flex';
+          measureTagEl.style.transform = 'translate3d(' + (sx - 68).toFixed(1) + 'px,' + (sy - 46).toFixed(1) + 'px,0)';
+        } else {
+          measureTagEl.style.display = 'none';
+        }
+      } else {
+        measureTagEl.style.display = 'none';
+      }
+    }
+
+    function getActiveHandles() {
+      return handles.filter((h) => h.userData.gizmoMode === AppState.tool);
     }
 
     function updateGizmoTransform() {
@@ -5937,7 +6381,11 @@ window.iniciarApp = function () {
       scaleGroup.visible = activeMode === 'scale';
     }
 
-    return { handles, updateGizmoTransform, addMeasurePoint, clearMeasure, rebuildSensors, sensorColors };
+    return {
+      handles, getActiveHandles, updateGizmoTransform,
+      addMeasurePoint, setMeasurePreview, clearMeasure, getMeasureState,
+      rebuildSensors, removeSensorByIndex, updateProjectedOverlays, sensorColors, sensorGroup
+    };
   })();
 
   /* =========================================================================
@@ -6519,8 +6967,13 @@ window.iniciarApp = function () {
       while (group.children.length > 0) {
         const ch = group.children[0];
         group.remove(ch);
-        if (ch.geometry) ch.geometry.dispose();
-        if (ch.material) ch.material.dispose();
+        ch.traverse((o) => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.material) {
+            if (Array.isArray(o.material)) o.material.forEach((m) => m.dispose());
+            else o.material.dispose();
+          }
+        });
       }
       if (texX) texX.dispose();
       if (texY) texY.dispose();
@@ -6528,6 +6981,16 @@ window.iniciarApp = function () {
       sliceXMesh = sliceYMesh = sliceZMesh = null;
       isoInstanced = null;
       airInstanced = null;
+    }
+
+    function addSliceFrame(mesh, hexColor) {
+      const edges = new THREE.EdgesGeometry(mesh.geometry);
+      const frame = new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color: hexColor, transparent: true, opacity: 0.9 })
+      );
+      frame.renderOrder = 10;
+      mesh.add(frame);
     }
 
     function rebuild() {
@@ -6543,6 +7006,8 @@ window.iniciarApp = function () {
         new THREE.MeshBasicMaterial({ map: texX, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false })
       );
       sliceXMesh.rotation.y = Math.PI / 2;
+      sliceXMesh.userData.sliceAxis = 'x';
+      addSliceFrame(sliceXMesh, 0xef4444);
       group.add(sliceXMesh);
 
       bufY = new Uint8Array(s.nx * s.nz * 4);
@@ -6553,6 +7018,8 @@ window.iniciarApp = function () {
         new THREE.MeshBasicMaterial({ map: texY, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false })
       );
       sliceYMesh.rotation.x = -Math.PI / 2;
+      sliceYMesh.userData.sliceAxis = 'y';
+      addSliceFrame(sliceYMesh, 0x22c55e);
       group.add(sliceYMesh);
 
       bufZ = new Uint8Array(s.nx * s.ny * 4);
@@ -6562,6 +7029,8 @@ window.iniciarApp = function () {
         new THREE.PlaneGeometry(b.iw, b.ih),
         new THREE.MeshBasicMaterial({ map: texZ, transparent: true, opacity: 0.70, side: THREE.DoubleSide, depthWrite: false })
       );
+      sliceZMesh.userData.sliceAxis = 'z';
+      addSliceFrame(sliceZMesh, 0x38bdf8);
       group.add(sliceZMesh);
 
       const maxIso = s.nx * s.ny * s.nz;
@@ -6756,6 +7225,14 @@ window.iniciarApp = function () {
       if (vis.autoRange) updateLegend(false);
     }
 
+    function getVisibleSliceMeshes() {
+      const list = [];
+      if (sliceZMesh && sliceZMesh.visible) list.push(sliceZMesh);
+      if (sliceXMesh && sliceXMesh.visible) list.push(sliceXMesh);
+      if (sliceYMesh && sliceYMesh.visible) list.push(sliceYMesh);
+      return list;
+    }
+
     return {
       rebuild() {
         lastFieldSig = '';
@@ -6763,7 +7240,8 @@ window.iniciarApp = function () {
         rebuild();
       },
       updateLegend,
-      updateFieldVisuals
+      updateFieldVisuals,
+      getVisibleSliceMeshes
     };
   })();
 
@@ -7109,6 +7587,8 @@ window.iniciarApp = function () {
           if (s) {
             s.visible = s.visible === false ? true : false;
             GizmoModule.rebuildSensors();
+            AnalyticsModule.renderCharts();
+            UIController.updateToolHud();
             render();
           }
         });
@@ -7118,10 +7598,7 @@ window.iniciarApp = function () {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const idx = Number(btn.getAttribute('data-del-sensor'));
-          AppState.sensors.splice(idx, 1);
-          GizmoModule.rebuildSensors();
-          HistoryStack.push('Eliminar sensor');
-          render();
+          GizmoModule.removeSensorByIndex(idx);
         });
       });
     }
@@ -7518,10 +7995,34 @@ window.iniciarApp = function () {
       drawLine((d) => d.min, '#38bdf8', 1.2);
       drawLine((d) => d.mean, isDark ? '#f8fafc' : '#0f172a', 2.2);
 
-      AppState.sensors.forEach((_sn, sIdx) => {
+      AppState.sensors.forEach((sn, sIdx) => {
+        if (sn.visible === false) return;
         const hex = '#' + GizmoModule.sensorColors[sIdx % GizmoModule.sensorColors.length].toString(16).padStart(6, '0');
-        drawLine((d) => (d.sensors && d.sensors[sIdx] !== undefined ? d.sensors[sIdx] : d.mean), hex, 1.3);
+        drawLine((d) => (d.sensors && d.sensors[sIdx] !== undefined ? d.sensors[sIdx] : d.mean), hex, 1.6);
       });
+
+      const legEl = document.getElementById('tempChartLegend');
+      if (legEl) {
+        const items = [
+          { label: 'Media', color: isDark ? '#f8fafc' : '#0f172a' },
+          { label: 'Máx', color: '#f97316' },
+          { label: 'Mín', color: '#38bdf8' },
+          { label: 'Consigna', color: '#10b981' }
+        ];
+        AppState.sensors.forEach((sn, sIdx) => {
+          if (sn.visible === false) return;
+          const hex = '#' + GizmoModule.sensorColors[sIdx % GizmoModule.sensorColors.length].toString(16).padStart(6, '0');
+          const curT = ThermalEngineModule.sampleTempAtWorld(sn.pos[0], sn.pos[1], sn.pos[2]);
+          items.push({ label: sn.name + ' (' + fmtNum(curT, 1) + '°)', color: hex });
+        });
+        const legHtml = items.map((it) =>
+          `<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:${it.color}"></span>${it.label}</span>`
+        ).join('');
+        if (legEl.dataset.lastHtml !== legHtml) {
+          legEl.dataset.lastHtml = legHtml;
+          legEl.innerHTML = legHtml;
+        }
+      }
 
       // Indicador vertical si se está inspeccionando un punto en la línea de tiempo
       if (AppState.scrubHistoryIndex !== null && hist[AppState.scrubHistoryIndex]) {
@@ -7582,11 +8083,19 @@ window.iniciarApp = function () {
       const hist = ThermalEngineModule.state.history;
       if (hist.length === 0) { showToast('Sin datos para exportar.', 'warn'); return; }
       const sep = AppState.decimalSep === ',' ? ';' : ',';
-      const header = ['tiempo_s', 'T_media_C', 'T_min_C', 'T_max_C', 'compresor_ON', 'puerta_abierta', 'desescarche', 'potencia_W'].join(sep);
-      const lines = hist.map((d) => [
-        fmtNum(d.t, 1), fmtNum(d.mean, 2), fmtNum(d.min, 2), fmtNum(d.max, 2),
-        d.comp, d.doorOpen || 0, d.defrost || 0, fmtNum(d.power, 1)
-      ].join(sep));
+      const sensorHeaders = AppState.sensors.map((sn) => sn.name + '_C');
+      const header = ['tiempo_s', 'T_media_C', 'T_min_C', 'T_max_C', 'compresor_ON', 'puerta_abierta', 'desescarche', 'potencia_W'].concat(sensorHeaders).join(sep);
+      const lines = hist.map((d) => {
+        const base = [
+          fmtNum(d.t, 1), fmtNum(d.mean, 2), fmtNum(d.min, 2), fmtNum(d.max, 2),
+          d.comp, d.doorOpen || 0, d.defrost || 0, fmtNum(d.power, 1)
+        ];
+        AppState.sensors.forEach((_sn, sIdx) => {
+          const val = d.sensors && d.sensors[sIdx] !== undefined ? d.sensors[sIdx] : d.mean;
+          base.push(fmtNum(val, 2));
+        });
+        return base.join(sep);
+      });
       const blob = new Blob([header + '\n' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -7594,7 +8103,7 @@ window.iniciarApp = function () {
       a.download = 'termofrio_datos.csv';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('CSV exportado correctamente.', 'ok');
+      showToast('CSV exportado correctamente (incluye sensores).', 'ok');
     }
 
     return { updateKPIs, renderCharts, captureSnapshot, renderCompareTable, exportCSV };
@@ -7935,131 +8444,300 @@ window.iniciarApp = function () {
     const stCursor = document.getElementById('stCursor');
     const dragPlane = new THREE.Plane();
     const hitPt = new THREE.Vector3();
+    const tmpCamDir = new THREE.Vector3();
+    const tmpCenter = new THREE.Vector3();
+    const tmpPlane = new THREE.Plane();
+    const tmpVel = new THREE.Vector3();
 
     let busy = false;
     let activeDrag = null;
+    let pointerDownInfo = null;
 
     function getNDC(e) {
       const rect = dom.getBoundingClientRect();
-      ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      ndc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+      ndc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
       return rect;
     }
 
-    function intersectInteriorPoint(e) {
+    function getHitProductId(hit) {
+      if (!hit || !hit.object) return null;
+      let obj = hit.object;
+      while (obj) {
+        if (obj.userData && obj.userData.productId) return obj.userData.productId;
+        if (obj.isInstancedMesh && hit.instanceId !== undefined && obj.userData && obj.userData.instancedList) {
+          const item = obj.userData.instancedList[hit.instanceId];
+          if (item) return item.id;
+        }
+        obj = obj.parent;
+      }
+      return null;
+    }
+
+    function isOpaqueHit(hit) {
+      if (!hit || !hit.object || !hit.object.visible) return false;
+      let cur = hit.object;
+      while (cur) {
+        if (cur.visible === false) return false;
+        cur = cur.parent;
+      }
+      const mat = hit.object.material;
+      if (!mat) return true;
+      if (Array.isArray(mat)) {
+        return mat.some((m) => !m.transparent || m.opacity >= 0.55);
+      }
+      return !mat.transparent || mat.opacity >= 0.55;
+    }
+
+    // Intersección interior inteligente: respeta el plano de corte activo o el plano frontal a la cámara
+    function intersectInteriorPoint(e, preferSlices) {
       getNDC(e);
       raycaster.setFromCamera(ndc, SceneModule.camera);
       const b = getInteriorBounds();
-      const targetPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+
+      // 1. Si hay un plano de corte térmico visible, proyectar directo sobre él
+      if (preferSlices !== false) {
+        const sliceMeshes = VisualizationModule.getVisibleSliceMeshes();
+        if (sliceMeshes.length > 0) {
+          const sHits = raycaster.intersectObjects(sliceMeshes, false);
+          if (sHits.length > 0) {
+            const p = sHits[0].point.clone();
+            p.x = clamp(p.x, b.minX + 0.015, b.maxX - 0.015);
+            p.y = clamp(p.y, b.minY + 0.015, b.maxY - 0.015);
+            p.z = clamp(p.z, b.minZ + 0.015, b.maxZ - 0.015);
+            return p;
+          }
+        }
+      }
+
+      // 2. Plano pasante por el centro interior, perpendicular a la vista de cámara (funciona desde cualquier ángulo)
+      SceneModule.camera.getWorldDirection(tmpCamDir);
+      tmpCenter.set(0, b.minY + b.ih * 0.5, 0);
+      tmpPlane.setFromNormalAndCoplanarPoint(tmpCamDir.negate(), tmpCenter);
       const out = new THREE.Vector3();
-      if (raycaster.ray.intersectPlane(targetPlane, out)) {
-        out.x = clamp(out.x, b.minX + 0.02, b.maxX - 0.02);
-        out.y = clamp(out.y, b.minY + 0.02, b.maxY - 0.02);
-        out.z = clamp(out.z, b.minZ + 0.02, b.maxZ - 0.02);
+      if (raycaster.ray.intersectPlane(tmpPlane, out)) {
+        out.x = clamp(out.x, b.minX + 0.015, b.maxX - 0.015);
+        out.y = clamp(out.y, b.minY + 0.015, b.maxY - 0.015);
+        out.z = clamp(out.z, b.minZ + 0.015, b.maxZ - 0.015);
         return out;
       }
-      return new THREE.Vector3(0, b.minY + b.ih / 2, 0);
+      return tmpCenter.clone();
     }
 
-    dom.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
+    // Punto de medición 3D: prioriza productos y partes opacas (ignora puertas transparentes)
+    function pickMeasurePoint(e) {
       getNDC(e);
       raycaster.setFromCamera(ndc, SceneModule.camera);
 
-      // 1. Gizmos de transformación
+      const prodHits = raycaster.intersectObjects(ProductLibraryModule.group.children, true).filter(isOpaqueHit);
+      if (prodHits.length > 0) return prodHits[0].point.clone();
+
+      const eqHits = raycaster.intersectObjects(EquipmentModelModule.root.children, true).filter(isOpaqueHit);
+      if (eqHits.length > 0) return eqHits[0].point.clone();
+
+      return intersectInteriorPoint(e, true);
+    }
+
+    // Llamado por SceneModule antes de iniciar órbita: intercepta gizmos y arrastre directo de cortes
+    function tryStartDrag(e) {
+      if (e.button !== 0) return false;
+      getNDC(e);
+      raycaster.setFromCamera(ndc, SceneModule.camera);
+
+      pointerDownInfo = { x: e.clientX, y: e.clientY, time: performance.now() };
+
+      // 1. Gizmos de transformación (solo handles activos del modo actual)
       if (AppState.selectedProductId && (AppState.tool === 'move' || AppState.tool === 'rotate' || AppState.tool === 'scale')) {
         const prod = AppState.products.find((p) => p.id === AppState.selectedProductId);
         if (prod && !prod.locked) {
-          const hits = raycaster.intersectObjects(GizmoModule.handles, false);
+          const activeHandles = GizmoModule.getActiveHandles();
+          const hits = raycaster.intersectObjects(activeHandles, false);
           if (hits.length > 0) {
             const h = hits[0].object;
-            if (h.userData.gizmoMode === AppState.tool) {
+            busy = true;
+            const startPos = prod.pos.slice();
+            SceneModule.camera.getWorldDirection(tmpCamDir);
+            dragPlane.setFromNormalAndCoplanarPoint(tmpCamDir.negate(), hits[0].point);
+            activeDrag = {
+              mode: AppState.tool, axis: h.userData.axis, prod, startPos,
+              startRot: prod.rotY || 0, startScale: prod.scale || 1,
+              startHit: hits[0].point.clone(), startX: e.clientX, startY: e.clientY
+            };
+            return true;
+          }
+        }
+      }
+
+      // 2. Arrastre directo de plano de corte térmico en modo Corte (X)
+      if (AppState.tool === 'slice') {
+        const sliceMeshes = VisualizationModule.getVisibleSliceMeshes();
+        if (sliceMeshes.length > 0) {
+          const sHits = raycaster.intersectObjects(sliceMeshes, false);
+          if (sHits.length > 0) {
+            const mesh = sHits[0].object;
+            const axis = mesh.userData.sliceAxis;
+            if (axis) {
               busy = true;
-              const startPos = prod.pos.slice();
-              const camDir = new THREE.Vector3();
-              SceneModule.camera.getWorldDirection(camDir);
-              dragPlane.setFromNormalAndCoplanarPoint(camDir.negate(), hits[0].point);
+              const startVal = axis === 'x' ? AppState.visual.sliceXPos : (axis === 'y' ? AppState.visual.sliceYPos : AppState.visual.sliceZPos);
+              SceneModule.camera.getWorldDirection(tmpCamDir);
+              dragPlane.setFromNormalAndCoplanarPoint(tmpCamDir.negate(), sHits[0].point);
               activeDrag = {
-                mode: AppState.tool, axis: h.userData.axis, prod, startPos,
-                startRot: prod.rotY || 0, startScale: prod.scale || 1,
-                startHit: hits[0].point.clone(), startX: e.clientX, startY: e.clientY
+                mode: 'slice', axis, startVal,
+                startHit: sHits[0].point.clone(), startX: e.clientX, startY: e.clientY
               };
-              return;
+              return true;
             }
           }
         }
       }
 
-      // 2. Herramienta Medir
+      return false;
+    }
+
+    function handleCleanClick(e) {
+      getNDC(e);
+      raycaster.setFromCamera(ndc, SceneModule.camera);
+
+      // 1. Herramienta Medir (clic 1 = Punto A, clic 2 = Punto B)
       if (AppState.tool === 'measure') {
-        const allTargets = ProductLibraryModule.group.children.concat(EquipmentModelModule.root.children);
-        const hits = raycaster.intersectObjects(allTargets, true);
-        const pt = hits.length > 0 ? hits[0].point : intersectInteriorPoint(e);
+        const pt = pickMeasurePoint(e);
         GizmoModule.addMeasurePoint(pt);
+        UIController.updateToolHud();
         return;
       }
 
-      // 3. Herramienta Sonda (fijar sensor virtual 3D)
+      // 2. Herramienta Sonda (fijar sensor virtual 3D o eliminar si haces clic directo sobre uno)
       if (AppState.tool === 'probe') {
-        const pt = intersectInteriorPoint(e);
+        const pHits = raycaster.intersectObjects(ProductLibraryModule.group.children, true).filter(isOpaqueHit);
+        const pt = pHits.length > 0 ? pHits[0].point.clone() : intersectInteriorPoint(e, true);
+        const b = getInteriorBounds();
+        pt.x = clamp(pt.x, b.minX + 0.015, b.maxX - 0.015);
+        pt.y = clamp(pt.y, b.minY + 0.015, b.maxY - 0.015);
+        pt.z = clamp(pt.z, b.minZ + 0.015, b.maxZ - 0.015);
+
         if (AppState.sensors.length >= 6) {
-          showToast('Máximo 6 sensores virtuales activos.', 'warn');
+          showToast('Máximo 6 sensores activos. Borra uno con × para añadir otro.', 'warn');
           return;
         }
+        // Numeración única para evitar nombres duplicados al borrar S1/S2
+        let num = 1;
+        while (AppState.sensors.some((s) => s.name === 'S' + num)) num++;
+        const sName = 'S' + num;
         AppState.sensors.push({
-          id: uid('sen'), name: 'S' + (AppState.sensors.length + 1),
+          id: uid('sen'), name: sName,
           pos: [pt.x, pt.y, pt.z], visible: true
         });
         GizmoModule.rebuildSensors();
         SceneTreeModule.render();
-        HistoryStack.push('Agregar sensor térmico');
-        showToast('Sensor fijado en (' + fmtNum(pt.x * 100, 0) + ', ' + fmtNum(pt.y * 100, 0) + ', ' + fmtNum(pt.z * 100, 0) + ') cm.', 'ok');
+        AnalyticsModule.renderCharts();
+        UIController.updateToolHud();
+        HistoryStack.push('Agregar sensor ' + sName);
+        const T = ThermalEngineModule.sampleTempAtWorld(pt.x, pt.y, pt.z);
+        showToast('Sensor ' + sName + ' fijado (' + fmtNum(T, 1) + ' °C). Su curva se registra en Datos.', 'ok');
         return;
       }
 
-      // 4. Selección de productos (incluyendo lotes InstancedMesh)
-      const pHits = raycaster.intersectObjects(ProductLibraryModule.group.children, true);
-      if (pHits.length > 0) {
-        const hit = pHits[0];
-        let pid = hit.object.userData.productId;
-        if (!pid && hit.object.isInstancedMesh && hit.instanceId !== undefined && hit.object.userData.instancedList) {
-          const item = hit.object.userData.instancedList[hit.instanceId];
-          if (item) pid = item.id;
+      // 3. Selección de productos (incluyendo lotes InstancedMesh)
+      if (AppState.tool !== 'slice') {
+        const pHits = raycaster.intersectObjects(ProductLibraryModule.group.children, true);
+        if (pHits.length > 0) {
+          const pid = getHitProductId(pHits[0]);
+          if (pid) {
+            UIController.selectProduct(pid);
+            UIController.updateToolHud();
+            return;
+          }
         }
-        if (pid) {
-          UIController.selectProduct(pid);
-          return;
+        // Clic limpio fuera de productos en modo Seleccionar: volver al equipo
+        if (AppState.tool === 'select' && AppState.selectedProductId) {
+          UIController.selectProduct(null);
+          UIController.updateToolHud();
         }
       }
-    });
+    }
 
     window.addEventListener('pointermove', (e) => {
       const rect = getNDC(e);
+      const insideCanvas = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
 
       // Coordenadas del cursor 3D en barra de estado
-      if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-        const pt = intersectInteriorPoint(e);
+      if (insideCanvas) {
+        const pt = intersectInteriorPoint(e, true);
         stCursor.textContent = fmtNum(pt.x * 100, 1) + ', ' + fmtNum(pt.y * 100, 1) + ', ' + fmtNum(pt.z * 100, 1) + ' cm';
       }
 
-      // Tooltip de sonda térmica
-      if (AppState.tool === 'probe' && !activeDrag) {
-        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
-          const pt = intersectInteriorPoint(e);
-          const T = ThermalEngineModule.sampleTempAtWorld(pt.x, pt.y, pt.z);
-          probeEl.style.display = 'block';
-          probeEl.style.left = (e.clientX - rect.left + 14) + 'px';
-          probeEl.style.top = (e.clientY - rect.top - 10) + 'px';
-          probeEl.innerHTML = '<strong>' + fmtNum(T, 2) + ' °C</strong> · (' + fmtNum(pt.x * 100, 0) + ', ' + fmtNum(pt.y * 100, 0) + ', ' + fmtNum(pt.z * 100, 0) + ' cm)';
-        } else {
-          probeEl.style.display = 'none';
+      // Previsualización en vivo de línea elástica para Medir (cuando Punto A ya está fijado)
+      if (AppState.tool === 'measure' && !activeDrag) {
+        if (insideCanvas && GizmoModule.getMeasureState().count === 1) {
+          const pt = pickMeasurePoint(e);
+          GizmoModule.setMeasurePreview(pt);
+          UIController.updateToolHud(true);
+        } else if (!insideCanvas) {
+          GizmoModule.setMeasurePreview(null);
         }
+      }
+
+      // Tooltip rico de sonda térmica (temperatura, velocidad de aire y medio)
+      if (AppState.tool === 'probe' && !activeDrag && insideCanvas) {
+        raycaster.setFromCamera(ndc, SceneModule.camera);
+        const pHits = raycaster.intersectObjects(ProductLibraryModule.group.children, true).filter(isOpaqueHit);
+        let pt;
+        let mediumLabel = 'Aire interior';
+        if (pHits.length > 0) {
+          pt = pHits[0].point.clone();
+          const pid = getHitProductId(pHits[0]);
+          const pr = pid ? AppState.products.find((x) => x.id === pid) : null;
+          if (pr) mediumLabel = pr.name;
+        } else {
+          pt = intersectInteriorPoint(e, true);
+        }
+        const T = ThermalEngineModule.sampleTempAtWorld(pt.x, pt.y, pt.z);
+        ThermalEngineModule.sampleVelocityInto(pt.x, pt.y, pt.z, tmpVel);
+        const vMag = tmpVel.length();
+        probeEl.style.display = 'block';
+        const px = clamp(e.clientX - rect.left + 16, 8, Math.max(8, rect.width - 240));
+        const py = clamp(e.clientY - rect.top - 14, 8, Math.max(8, rect.height - 64));
+        probeEl.style.left = px + 'px';
+        probeEl.style.top = py + 'px';
+        probeEl.innerHTML =
+          '<div><strong style="font-size:13px;color:var(--accent);">' + fmtNum(T, 2) + ' °C</strong> · ' + mediumLabel + '</div>' +
+          '<div style="font-size:11px;color:var(--text-secondary);">Flujo: ' + fmtNum(vMag, 2) + ' m/s · (' + fmtNum(pt.x * 100, 0) + ', ' + fmtNum(pt.y * 100, 0) + ', ' + fmtNum(pt.z * 100, 0) + ' cm)</div>';
       } else {
         probeEl.style.display = 'none';
       }
 
       if (!activeDrag) return;
       raycaster.setFromCamera(ndc, SceneModule.camera);
+
+      // Arrastre directo de plano de corte térmico en 3D
+      if (activeDrag.mode === 'slice') {
+        const b = getInteriorBounds();
+        if (raycaster.ray.intersectPlane(dragPlane, hitPt)) {
+          const delta = hitPt.clone().sub(activeDrag.startHit);
+          let nextFrac = activeDrag.startVal;
+          if (activeDrag.axis === 'x') nextFrac = clamp(activeDrag.startVal + delta.x / Math.max(0.05, b.iw), 0, 1);
+          else if (activeDrag.axis === 'y') nextFrac = clamp(activeDrag.startVal + delta.y / Math.max(0.05, b.ih), 0, 1);
+          else nextFrac = clamp(activeDrag.startVal + delta.z / Math.max(0.05, b.id), 0, 1);
+
+          const pct = Math.round(nextFrac * 100);
+          if (activeDrag.axis === 'x') {
+            AppState.visual.sliceXPos = nextFrac;
+            const sl = document.getElementById('sliceX');
+            if (sl) sl.value = String(pct);
+          } else if (activeDrag.axis === 'y') {
+            AppState.visual.sliceYPos = nextFrac;
+            const sl = document.getElementById('sliceY');
+            if (sl) sl.value = String(pct);
+          } else {
+            AppState.visual.sliceZPos = nextFrac;
+            const sl = document.getElementById('sliceZ');
+            if (sl) sl.value = String(pct);
+          }
+          UIController.updateToolHud(true);
+        }
+        return;
+      }
+
       const { mode, axis, prod, startPos, startRot, startScale, startHit, startX, startY } = activeDrag;
 
       if (mode === 'move') {
@@ -8080,6 +8758,7 @@ window.iniciarApp = function () {
             ProductLibraryModule.syncTransform(prod);
             GizmoModule.updateGizmoTransform();
             UIController.syncSelectedCoords();
+            UIController.updateToolHud(true);
           }
         }
       } else if (mode === 'rotate') {
@@ -8087,22 +8766,37 @@ window.iniciarApp = function () {
         if (AppState.snap) ang = Math.round(ang / (Math.PI / 12)) * (Math.PI / 12);
         prod.rotY = ang;
         ProductLibraryModule.syncTransform(prod);
+        UIController.updateToolHud(true);
       } else if (mode === 'scale') {
         const sc = clamp(startScale + (startY - e.clientY) * 0.006, 0.5, 2.2);
         prod.scale = sc;
         prod.pos = ProductLibraryModule.clampInsideBounds(prod, prod.pos);
         ProductLibraryModule.syncTransform(prod);
         GizmoModule.updateGizmoTransform();
+        UIController.updateToolHud(true);
       }
     });
 
-    window.addEventListener('pointerup', () => {
+    window.addEventListener('pointerup', (e) => {
       if (activeDrag) {
-        ThermalEngineModule.rebuildCellMap();
-        HistoryStack.push('Transformar ' + activeDrag.prod.name);
+        if (activeDrag.mode !== 'slice' && activeDrag.prod) {
+          ThermalEngineModule.rebuildCellMap();
+          HistoryStack.push('Transformar ' + activeDrag.prod.name);
+        }
         activeDrag = null;
         busy = false;
+        pointerDownInfo = null;
+        return;
       }
+
+      // Clic limpio (sin arrastrar cámara): ejecutar Medir, Sonda o Selección
+      if (pointerDownInfo && e.button === 0 && e.target === dom) {
+        const moved = Math.hypot(e.clientX - pointerDownInfo.x, e.clientY - pointerDownInfo.y);
+        if (moved < 5) {
+          handleCleanClick(e);
+        }
+      }
+      pointerDownInfo = null;
     });
 
     // Drag & Drop desde el catálogo hacia el visor 3D
@@ -8111,7 +8805,7 @@ window.iniciarApp = function () {
       e.preventDefault();
       const typeKey = e.dataTransfer.getData('text/plain');
       if (!typeKey || !PRODUCT_CATALOG[typeKey]) return;
-      const pt = intersectInteriorPoint(e);
+      const pt = intersectInteriorPoint(e, true);
       const rec = ProductLibraryModule.createProductRecord(typeKey, { pos: [pt.x, pt.y, pt.z] });
       AppState.products.push(rec);
       ProductLibraryModule.rebuildAll();
@@ -8121,7 +8815,7 @@ window.iniciarApp = function () {
       showToast(rec.name + ' añadido a la escena.', 'ok');
     });
 
-    return { isBusy: () => busy };
+    return { isBusy: () => busy, tryStartDrag };
   })();
 
   /* =========================================================================
@@ -8293,6 +8987,248 @@ window.iniciarApp = function () {
       wireSplitter('splitterRight', 'right');
     }
 
+    // Barra flotante contextual de herramienta activa (Medir, Sonda, Corte, Mover/Rotar/Escalar)
+    const toolHudEl = document.getElementById('toolHudBar');
+    let lastToolHudSig = '';
+
+    function updateToolHud(lightUpdate) {
+      if (!toolHudEl) return;
+      const t = AppState.tool;
+      if (t === 'select') {
+        toolHudEl.classList.remove('open');
+        lastToolHudSig = '';
+        return;
+      }
+
+      if (t === 'measure') {
+        const ms = GizmoModule.getMeasureState();
+        const sig = 'm|' + ms.count + '|' + ms.distCm.toFixed(1) + '|' + ms.dx.toFixed(1) + '|' + ms.dy.toFixed(1) + '|' + ms.dz.toFixed(1);
+        if (lightUpdate && sig === lastToolHudSig) return;
+        lastToolHudSig = sig;
+        const distTxt = ms.distCm >= 100 ? (fmtNum(ms.distCm / 100, 2) + ' m (' + fmtNum(ms.distCm, 1) + ' cm)') : (fmtNum(ms.distCm, 1) + ' cm');
+        let statusHtml = '<span class="tool-hud-hint"><strong>Paso 1:</strong> haz clic en el primer punto (A) sobre un objeto o pared. Arrastra para rotar la cámara sin marcar.</span>';
+        if (ms.count === 1) {
+          statusHtml = '<span class="tool-hud-hint"><strong>Paso 2:</strong> mueve el cursor y haz clic en el segundo punto (B) · En vivo: <strong class="mono" style="color:var(--accent);">' + distTxt + '</strong></span>';
+        } else if (ms.locked) {
+          statusHtml =
+            '<div class="tool-hud-chips">' +
+              '<span class="tool-hud-chip"><strong>Total: ' + distTxt + '</strong></span>' +
+              '<span class="tool-hud-chip">ΔX ' + fmtNum(ms.dx, 1) + ' cm</span>' +
+              '<span class="tool-hud-chip">ΔY ' + fmtNum(ms.dy, 1) + ' cm</span>' +
+              '<span class="tool-hud-chip">ΔZ ' + fmtNum(ms.dz, 1) + ' cm</span>' +
+            '</div>';
+        }
+        toolHudEl.innerHTML =
+          '<div class="tool-hud-row">' +
+            '<span class="tool-hud-title">Regla 3D <span class="tool-hud-badge">M</span></span>' +
+            '<div style="display:flex;gap:6px;">' +
+              (ms.count > 0 ? '<button type="button" class="btn sm secondary" id="btnHudClearMeasure">Limpiar (Esc)</button>' : '') +
+              '<button type="button" class="btn sm" id="btnHudExitTool">Salir</button>' +
+            '</div>' +
+          '</div>' +
+          statusHtml;
+        toolHudEl.classList.add('open');
+        const clr = document.getElementById('btnHudClearMeasure');
+        if (clr) clr.addEventListener('click', () => { GizmoModule.clearMeasure(); updateToolHud(); });
+        const ex = document.getElementById('btnHudExitTool');
+        if (ex) ex.addEventListener('click', () => setTool('select'));
+        return;
+      }
+
+      if (t === 'probe') {
+        const sensorReadouts = AppState.sensors.map((s, idx) => {
+          const hex = '#' + GizmoModule.sensorColors[idx % GizmoModule.sensorColors.length].toString(16).padStart(6, '0');
+          const T = ThermalEngineModule.sampleTempAtWorld(s.pos[0], s.pos[1], s.pos[2]);
+          return { id: s.id, name: s.name, idx, hex, T: fmtNum(T, 1), vis: s.visible !== false };
+        });
+        const sig = 'p|' + sensorReadouts.map((r) => r.id + r.T + (r.vis ? 1 : 0)).join(',');
+        if (lightUpdate && sig === lastToolHudSig) return;
+        lastToolHudSig = sig;
+        const chipsHtml = sensorReadouts.length > 0
+          ? '<div class="tool-hud-chips">' + sensorReadouts.map((r) =>
+              '<span class="tool-hud-chip" style="border-color:' + r.hex + ';opacity:' + (r.vis ? '1' : '0.45') + ';">' +
+                '<span class="sensor-tag-dot" style="background:' + r.hex + '"></span>' +
+                '<strong>' + r.name + '</strong> ' + r.T + ' °C' +
+                '<button type="button" class="sensor-tag-del" data-hud-del-sen="' + r.idx + '" title="Eliminar ' + r.name + '">&times;</button>' +
+              '</span>'
+            ).join('') + '</div>'
+          : '<span class="tool-hud-hint">Sin sensores fijados. Haz clic en el interior para plantar un diamante sensor (máx. 6).</span>';
+
+        toolHudEl.innerHTML =
+          '<div class="tool-hud-row">' +
+            '<span class="tool-hud-title">Sonda térmica y sensores <span class="tool-hud-badge">' + AppState.sensors.length + '/6</span></span>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" class="btn sm secondary" id="btnHudOpenData">Ver curvas en Datos</button>' +
+              (AppState.sensors.length > 0 ? '<button type="button" class="btn sm danger" id="btnHudClearSensors">Borrar todos</button>' : '') +
+              '<button type="button" class="btn sm" id="btnHudExitTool">Salir</button>' +
+            '</div>' +
+          '</div>' +
+          '<span class="tool-hud-hint">Mueve el cursor para medir T° y flujo de aire al instante. <strong>Haz clic para plantar un diamante</strong>: registra la temperatura de ese punto en vivo y dibuja su curva en la pestaña Datos y CSV.</span>' +
+          chipsHtml;
+        toolHudEl.classList.add('open');
+
+        toolHudEl.querySelectorAll('[data-hud-del-sen]').forEach((b) => {
+          b.addEventListener('click', () => GizmoModule.removeSensorByIndex(Number(b.getAttribute('data-hud-del-sen'))));
+        });
+        const btnData = document.getElementById('btnHudOpenData');
+        if (btnData) btnData.addEventListener('click', () => {
+          if (AppState.rightCollapsed) { AppState.rightCollapsed = false; syncPanelsLayout(); }
+          document.querySelector('[data-right-tab="datos"]').click();
+        });
+        const btnClrAll = document.getElementById('btnHudClearSensors');
+        if (btnClrAll) btnClrAll.addEventListener('click', () => {
+          AppState.sensors = [];
+          GizmoModule.rebuildSensors();
+          SceneTreeModule.render();
+          AnalyticsModule.renderCharts();
+          updateToolHud();
+          HistoryStack.push('Borrar todos los sensores');
+          showToast('Sensores térmicos eliminados.');
+        });
+        const ex = document.getElementById('btnHudExitTool');
+        if (ex) ex.addEventListener('click', () => setTool('select'));
+        return;
+      }
+
+      if (t === 'slice') {
+        const vis = AppState.visual;
+        const b = getInteriorBounds();
+        const sig = 's|' + (vis.sliceZ ? 1 : 0) + '|' + (vis.sliceX ? 1 : 0) + '|' + (vis.sliceY ? 1 : 0) + '|' + (vis.isoCloud ? 1 : 0) + '|' +
+          Math.round(vis.sliceZPos * 100) + '|' + Math.round(vis.sliceXPos * 100) + '|' + Math.round(vis.sliceYPos * 100);
+        if (lightUpdate && sig === lastToolHudSig) return;
+        lastToolHudSig = sig;
+
+        // Si ya existe el DOM de sliders del corte y solo cambió un valor durante el drag, actualizar sin recrear inputs
+        const existingSlZ = document.getElementById('hudSliceZ');
+        if (lightUpdate && toolHudEl.dataset.mode === 'slice' &&
+            Boolean(existingSlZ) === Boolean(vis.sliceZ) &&
+            Boolean(document.getElementById('hudSliceX')) === Boolean(vis.sliceX) &&
+            Boolean(document.getElementById('hudSliceY')) === Boolean(vis.sliceY)) {
+          if (existingSlZ) {
+            existingSlZ.value = String(Math.round(vis.sliceZPos * 100));
+            const v = document.getElementById('hudSliceZVal');
+            if (v) v.textContent = fmtNum(vis.sliceZPos * b.id * 100, 0) + ' cm';
+          }
+          const slX = document.getElementById('hudSliceX');
+          if (slX) {
+            slX.value = String(Math.round(vis.sliceXPos * 100));
+            const v = document.getElementById('hudSliceXVal');
+            if (v) v.textContent = fmtNum(vis.sliceXPos * b.iw * 100, 0) + ' cm';
+          }
+          const slY = document.getElementById('hudSliceY');
+          if (slY) {
+            slY.value = String(Math.round(vis.sliceYPos * 100));
+            const v = document.getElementById('hudSliceYVal');
+            if (v) v.textContent = fmtNum(vis.sliceYPos * b.ih * 100, 0) + ' cm';
+          }
+          return;
+        }
+
+        toolHudEl.dataset.mode = 'slice';
+        let slidersHtml = '';
+        if (vis.sliceZ) {
+          slidersHtml +=
+            '<div class="tool-hud-slice-row">' +
+              '<span style="color:#38bdf8;font-weight:600;">Frontal (Z)</span>' +
+              '<input type="range" class="thick-slider" id="hudSliceZ" min="0" max="100" value="' + Math.round(vis.sliceZPos * 100) + '" />' +
+              '<span class="mono" id="hudSliceZVal">' + fmtNum(vis.sliceZPos * b.id * 100, 0) + ' cm</span>' +
+            '</div>';
+        }
+        if (vis.sliceX) {
+          slidersHtml +=
+            '<div class="tool-hud-slice-row">' +
+              '<span style="color:#ef4444;font-weight:600;">Sagital (X)</span>' +
+              '<input type="range" class="thick-slider" id="hudSliceX" min="0" max="100" value="' + Math.round(vis.sliceXPos * 100) + '" />' +
+              '<span class="mono" id="hudSliceXVal">' + fmtNum(vis.sliceXPos * b.iw * 100, 0) + ' cm</span>' +
+            '</div>';
+        }
+        if (vis.sliceY) {
+          slidersHtml +=
+            '<div class="tool-hud-slice-row">' +
+              '<span style="color:#22c55e;font-weight:600;">Horizontal (Y)</span>' +
+              '<input type="range" class="thick-slider" id="hudSliceY" min="0" max="100" value="' + Math.round(vis.sliceYPos * 100) + '" />' +
+              '<span class="mono" id="hudSliceYVal">' + fmtNum(vis.sliceYPos * b.ih * 100, 0) + ' cm</span>' +
+            '</div>';
+        }
+
+        toolHudEl.innerHTML =
+          '<div class="tool-hud-row">' +
+            '<span class="tool-hud-title">Corte térmico 3D <span class="tool-hud-badge">X</span></span>' +
+            '<div class="tool-hud-chips">' +
+              '<button type="button" class="slice-pill-btn ' + (vis.sliceZ ? 'active' : '') + '" data-hud-slice="Z">Frontal Z</button>' +
+              '<button type="button" class="slice-pill-btn ' + (vis.sliceX ? 'active' : '') + '" data-hud-slice="X">Sagital X</button>' +
+              '<button type="button" class="slice-pill-btn ' + (vis.sliceY ? 'active' : '') + '" data-hud-slice="Y">Horizontal Y</button>' +
+              '<button type="button" class="slice-pill-btn ' + (vis.isoCloud ? 'active' : '') + '" data-hud-slice="ISO">Nube 3D</button>' +
+              '<button type="button" class="btn sm" id="btnHudExitTool">Salir</button>' +
+            '</div>' +
+          '</div>' +
+          '<span class="tool-hud-hint">Muestra el mapa de temperatura por dentro del equipo. <strong>Arrastra el plano en 3D</strong> o desliza la barra para recorrer el interior.</span>' +
+          (slidersHtml ? '<div class="tool-hud-slice-grid">' + slidersHtml + '</div>' : '<span class="tool-hud-hint">Activa al menos un plano (Z, X o Y) arriba para cortar el campo térmico.</span>');
+        toolHudEl.classList.add('open');
+
+        toolHudEl.querySelectorAll('[data-hud-slice]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const k = btn.getAttribute('data-hud-slice');
+            if (k === 'Z') { vis.sliceZ = !vis.sliceZ; document.getElementById('chkSliceZ').checked = vis.sliceZ; }
+            else if (k === 'X') { vis.sliceX = !vis.sliceX; document.getElementById('chkSliceX').checked = vis.sliceX; }
+            else if (k === 'Y') { vis.sliceY = !vis.sliceY; document.getElementById('chkSliceY').checked = vis.sliceY; }
+            else if (k === 'ISO') { vis.isoCloud = !vis.isoCloud; document.getElementById('chkIsoCloud').checked = vis.isoCloud; }
+            lastToolHudSig = '';
+            updateToolHud();
+          });
+        });
+        const wireHudSlider = (hudId, inspId, prop, valId, spanM) => {
+          const sl = document.getElementById(hudId);
+          if (!sl) return;
+          sl.addEventListener('input', () => {
+            const frac = Number(sl.value) / 100;
+            vis[prop] = frac;
+            const insp = document.getElementById(inspId);
+            if (insp) insp.value = sl.value;
+            const vEl = document.getElementById(valId);
+            if (vEl) vEl.textContent = fmtNum(frac * spanM * 100, 0) + ' cm';
+          });
+        };
+        wireHudSlider('hudSliceZ', 'sliceZ', 'sliceZPos', 'hudSliceZVal', b.id);
+        wireHudSlider('hudSliceX', 'sliceX', 'sliceXPos', 'hudSliceXVal', b.iw);
+        wireHudSlider('hudSliceY', 'sliceY', 'sliceYPos', 'hudSliceYVal', b.ih);
+        const ex = document.getElementById('btnHudExitTool');
+        if (ex) ex.addEventListener('click', () => setTool('select'));
+        return;
+      }
+
+      // Herramientas de transformación: Mover (G), Rotar (R), Escalar (S)
+      const prod = AppState.products.find((p) => p.id === AppState.selectedProductId);
+      const modeNames = { move: 'Mover (G)', rotate: 'Rotar (R)', scale: 'Escalar (S)' };
+      const modeHints = {
+        move: 'Arrastra las flechas roja (X), verde (Y) o azul (Z) sobre el producto.',
+        rotate: 'Arrastra el anillo dorado horizontalmente para girar el producto.',
+        scale: 'Arrastra el cubo azul arriba o abajo para cambiar el tamaño.'
+      };
+      const valReadout = prod
+        ? (t === 'move'
+            ? 'X ' + fmtNum(prod.pos[0] * 100, 1) + ' · Y ' + fmtNum(prod.pos[1] * 100, 1) + ' · Z ' + fmtNum(prod.pos[2] * 100, 1) + ' cm'
+            : (t === 'rotate' ? fmtNum(((prod.rotY || 0) * 180) / Math.PI, 0) + '°' : Math.round((prod.scale || 1) * 100) + '%'))
+        : 'ninguno';
+      const sig = t + '|' + (prod ? prod.id + '|' + valReadout + '|' + (prod.locked ? 1 : 0) : 'none');
+      if (lightUpdate && sig === lastToolHudSig) return;
+      lastToolHudSig = sig;
+      toolHudEl.dataset.mode = t;
+      toolHudEl.innerHTML =
+        '<div class="tool-hud-row">' +
+          '<span class="tool-hud-title">' + (modeNames[t] || t) + (prod ? ' <span class="tool-hud-badge">' + prod.name + ' · ' + valReadout + '</span>' : '') + '</span>' +
+          '<button type="button" class="btn sm" id="btnHudExitTool">Listo (V)</button>' +
+        '</div>' +
+        '<span class="tool-hud-hint">' +
+          (!prod
+            ? 'Haz clic sobre cualquier producto dentro del equipo para activar sus controles 3D.'
+            : (prod.locked ? 'Este producto está bloqueado. Desbloquéalo en la pestaña Jerarquía.' : modeHints[t])) +
+        '</span>';
+      toolHudEl.classList.add('open');
+      const ex = document.getElementById('btnHudExitTool');
+      if (ex) ex.addEventListener('click', () => setTool('select'));
+    }
+
     // Selector de herramientas verticales + cursor contextual
     function setTool(toolName) {
       AppState.tool = toolName;
@@ -8301,10 +9237,17 @@ window.iniciarApp = function () {
       document.getElementById('stTool').textContent = TOOL_NAMES[toolName] || toolName;
       if (toolName !== 'measure') GizmoModule.clearMeasure();
       if (toolName === 'slice') {
+        if (!AppState.visual.sliceX && !AppState.visual.sliceY && !AppState.visual.sliceZ) {
+          AppState.visual.sliceZ = true;
+          const chkZ = document.getElementById('chkSliceZ');
+          if (chkZ) chkZ.checked = true;
+        }
         openAccordion('slices');
         document.querySelector('[data-right-tab="inspector"]').click();
       }
       GizmoModule.updateGizmoTransform();
+      lastToolHudSig = '';
+      updateToolHud();
     }
 
     // Controles segmentados reutilizables
@@ -9276,13 +10219,13 @@ window.iniciarApp = function () {
       document.getElementById('chkAutoRange').addEventListener('change', (e) => { AppState.visual.autoRange = e.target.checked; VisualizationModule.updateLegend(); });
       document.getElementById('rangeMin').addEventListener('change', (e) => { AppState.visual.rangeMin = Number(e.target.value); ThermalEngineModule.state.displayMin = AppState.visual.rangeMin; VisualizationModule.updateLegend(); });
       document.getElementById('rangeMax').addEventListener('change', (e) => { AppState.visual.rangeMax = Number(e.target.value); ThermalEngineModule.state.displayMax = AppState.visual.rangeMax; VisualizationModule.updateLegend(); });
-      document.getElementById('chkSliceX').addEventListener('change', (e) => { AppState.visual.sliceX = e.target.checked; });
-      document.getElementById('sliceX').addEventListener('input', (e) => { AppState.visual.sliceXPos = Number(e.target.value) / 100; });
-      document.getElementById('chkSliceY').addEventListener('change', (e) => { AppState.visual.sliceY = e.target.checked; });
-      document.getElementById('sliceY').addEventListener('input', (e) => { AppState.visual.sliceYPos = Number(e.target.value) / 100; });
-      document.getElementById('chkSliceZ').addEventListener('change', (e) => { AppState.visual.sliceZ = e.target.checked; });
-      document.getElementById('sliceZ').addEventListener('input', (e) => { AppState.visual.sliceZPos = Number(e.target.value) / 100; });
-      document.getElementById('chkIsoCloud').addEventListener('change', (e) => { AppState.visual.isoCloud = e.target.checked; });
+      document.getElementById('chkSliceX').addEventListener('change', (e) => { AppState.visual.sliceX = e.target.checked; updateToolHud(); });
+      document.getElementById('sliceX').addEventListener('input', (e) => { AppState.visual.sliceXPos = Number(e.target.value) / 100; updateToolHud(true); });
+      document.getElementById('chkSliceY').addEventListener('change', (e) => { AppState.visual.sliceY = e.target.checked; updateToolHud(); });
+      document.getElementById('sliceY').addEventListener('input', (e) => { AppState.visual.sliceYPos = Number(e.target.value) / 100; updateToolHud(true); });
+      document.getElementById('chkSliceZ').addEventListener('change', (e) => { AppState.visual.sliceZ = e.target.checked; updateToolHud(); });
+      document.getElementById('sliceZ').addEventListener('input', (e) => { AppState.visual.sliceZPos = Number(e.target.value) / 100; updateToolHud(true); });
+      document.getElementById('chkIsoCloud').addEventListener('change', (e) => { AppState.visual.isoCloud = e.target.checked; updateToolHud(); });
       document.getElementById('chkAirflow').addEventListener('change', (e) => { AppState.visual.airflow = e.target.checked; });
       document.getElementById('chkColorProducts').addEventListener('change', (e) => { AppState.visual.colorProducts = e.target.checked; });
       document.getElementById('chkRiskHalos').addEventListener('change', (e) => { AppState.visual.riskHalos = e.target.checked; });
@@ -9402,14 +10345,21 @@ window.iniciarApp = function () {
           CommandPaletteModule.close();
           document.getElementById('shortcutsModal').classList.remove('open');
           document.getElementById('cycleModal').classList.remove('open');
-          if (AppState.selectedProductId) selectProduct(null);
+          if (AppState.tool === 'measure' && GizmoModule.getMeasureState().count > 0) {
+            GizmoModule.clearMeasure();
+            updateToolHud();
+          } else if (AppState.tool !== 'select') {
+            setTool('select');
+          } else if (AppState.selectedProductId) {
+            selectProduct(null);
+          }
         }
       });
     }
 
     return {
       wireEvents, loadPreset, selectProduct, syncSelectedCoords, updateSelectedInspector,
-      refreshAfterStateRestore, execCommand, openAccordion
+      refreshAfterStateRestore, execCommand, openAccordion, updateToolHud
     };
   })();
 
@@ -11601,6 +12551,7 @@ window.iniciarApp = function () {
       EquipmentModelModule.updateAnimations(dt, ThermalEngineModule.state);
       VisualizationModule.updateFieldVisuals(dt);
       ProductLibraryModule.updateThermalTint(ThermalEngineModule.state);
+      GizmoModule.updateProjectedOverlays();
       CycleDiagramModule.render(dt);
       TimelineModule.updatePlayhead();
 
@@ -11611,6 +12562,7 @@ window.iniciarApp = function () {
         AnalyticsModule.renderCharts();
         TimelineModule.render();
         EducationModule.update();
+        if (AppState.tool === 'probe') UIController.updateToolHud(true);
         if (AppState.visual.guide3D) ColdRoomGuideModule.updateGuide3DHud();
         if (crViewEl && crViewEl.classList.contains('open')) ColdRoomGuideModule.renderCrossValidation();
       }
